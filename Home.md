@@ -1,1 +1,1 @@
-Welcome to the java-framwork-learning wiki!
+该wiki主要是用于记录在自己学习java相关框架时涉及到的知识点。
