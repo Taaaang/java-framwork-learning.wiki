@@ -6,7 +6,7 @@
 @Target(ElementType.TYPE)
 public @interface MyComponent {
 }
-```java
+```
 2.ElementType枚举包含的类型 
 ```java
 public enum ElementType {
@@ -48,6 +48,6 @@ public enum ElementType {
      */
     TYPE_USE
 }
-```java
+```
 
 ## @Retention
