@@ -10,39 +10,39 @@ public @interface MyComponent {
 2.ElementType枚举包含的类型 
 ```java
 public enum ElementType {
-    /** Class, interface (including annotation type), or enum declaration */
+    /** 类, 接口 (包含注解接口), 或者是枚举类 */
     TYPE,
 
-    /** Field declaration (includes enum constants) */
+    /** 成员变量 (包含枚举值) */
     FIELD,
 
-    /** Method declaration */
+    /** 方法 */
     METHOD,
 
-    /** Formal parameter declaration */
+    /** 方法的入参中 */
     PARAMETER,
 
-    /** Constructor declaration */
+    /** 构造方法 */
     CONSTRUCTOR,
 
-    /** Local variable declaration */
+    /** 局部变量 */
     LOCAL_VARIABLE,
 
-    /** Annotation type declaration */
+    /** 注解 */
     ANNOTATION_TYPE,
 
-    /** Package declaration */
+    /** 包 */
     PACKAGE,
 
     /**
-     * Type parameter declaration
+     * 类型上
      *
      * @since 1.8
      */
     TYPE_PARAMETER,
 
     /**
-     * Use of a type
+     * 以上所有类型
      *
      * @since 1.8
      */
