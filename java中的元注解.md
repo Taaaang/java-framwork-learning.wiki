@@ -51,3 +51,16 @@ public enum ElementType {
 ```
 
 ## @Retention
+
+@Retention注解的作用是标识该注解信息保留到什么时期为止，
+* 可以只保留到源文件中(.java)，
+* 或者字节码（.class）中,
+* 或者允许加载进虚拟机，在运行时可以读取该注解信息（@Service，@Controller等日常使用都是这个级别，这些注解在运行时需要读取信息并做相关处理）
+
+1. 使用方式
+```java
+@Retention(RetentionPolicy.RUNTIME)
+public @interface MyComponent {
+}
+```
+2. RetentionPolicy枚举包含的类型
