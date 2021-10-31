@@ -177,3 +177,45 @@ public interface MySmartBeanPostProcessor {
 
 
 # 完成Bean创建流程
+创建Bean的方式主要是beanFactory容器提供（根据容器中的BeanDefinition定义去创建Bean）
+```java
+
+public Object getBean(String beanName){
+        Object o = beanMap.get(beanName);
+        //如果为空，代表容器中没有，需要走创建流程
+        if(o==null){
+            //获取bean定义
+            MyBeanDefinition beanDefinition = beanDefinitionConcurrentHashMap.get(beanName);
+            if(beanDefinition==null){
+                throw new RuntimeException(String.format("not found bean definition [%s]",beanName));
+            }
+            //构造Bean对象
+            Object beanClass = beanDefinition.getBeanClass();
+            Class<?> aClass=null;
+            if(beanClass instanceof String){
+                try {
+                    aClass = Class.forName((String) beanDefinition.getBeanClass());
+                } catch (ClassNotFoundException e) {
+                    throw new RuntimeException(String.format("can not found class [%s] , beanName [%s]",(String)beanDefinition.getBeanClass(),beanName));
+                }
+            }else if(beanClass instanceof Class){
+                aClass= ((Class) beanClass);
+            }else {
+                throw new RuntimeException(String.format("beanClass type error ! beanName [%s]",beanName));
+            }
+
+            if(aClass!=null){
+                try {
+                    o = aClass.newInstance();
+                } catch (InstantiationException e) {
+                    throw new RuntimeException(String.format("class[%s] constructed failed!",beanName));
+                } catch (IllegalAccessException e) {
+                    throw new RuntimeException(String.format("class[%s] constructed failed!",beanName));
+                }
+                beanMap.put(beanName,o);
+                putByClass(o,beanDefinition);
+            }
+        }
+        return o;
+    }
+```
