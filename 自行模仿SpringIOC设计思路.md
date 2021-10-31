@@ -146,4 +146,34 @@ public class MyBeanDefinition {
 ```
 
 # 完成相关PostProcessor的实例化
+postProcessor这类SPI接口主要是在程序启动的各个时间去切入做相应的扩展，这里我主要定义两类接口
+
+1.MyBeanFactoryAware接口，功能是在BeanFactory创建完毕后，通知到实例中。
+```java
+/**
+ * beanFactory的通知接口
+ */
+public interface MyBeanFactoryAware {
+    /**
+     * 在BeanFactory容器创建完毕后，调用该方法传入容器
+     * @param beanFactory
+     */
+    void setBeanFactory(MyBeanFactory beanFactory);
+}
+```
+
+2.MySmartBeanPostProcessor接口,功能是在Bean创建完毕后，将bean通知到该实例中。
+```java
+public interface MySmartBeanPostProcessor {
+
+    /**
+     * 在bean创建完毕后，调用该方法，并传入此前创建的bean
+     * @param bean
+     */
+    void postProcessProperties( Object bean);
+
+}
+```
+
+
 # 完成Bean创建流程
