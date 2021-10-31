@@ -222,11 +222,12 @@ public Object getBean(String beanName){
 # 启动的整体流程
 
 ```flow
-s=start:开始
-e=end:结束
-o=operation:操作项
+  start=>start: 接收到消息
+  info=>operation: 读取信息
+  setCache=>operation: 更新缓存
+  end=>end: 处理结束
+  start->info->setCache->end
 
-s-o-e
 ```
 
 
