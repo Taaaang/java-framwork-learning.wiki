@@ -219,3 +219,24 @@ public Object getBean(String beanName){
         return o;
     }
 ```
+# 启动的整体流程
+
+```java
+public MyBeanFactory run(){
+        //创建扫描器
+        MyDefinitionScanner scanner=new MyDefinitionScanner();
+        //创建对应的容器信息
+        MyBeanFactory beanFactory=new MyBeanFactory(scanner);
+        //准备
+        prepareContext(beanFactory);
+        //创建
+        createContext(beanFactory);
+        //通知容器创建完毕
+        prepareBeanDefinitionPostProcessor(beanFactory);
+        //刷新容器
+        refreshContext(beanFactory);
+
+        return beanFactory;
+    }
+
+```
