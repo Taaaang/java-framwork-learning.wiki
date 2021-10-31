@@ -223,7 +223,7 @@ public Object getBean(String beanName){
 
 ```flow
 
-st=>start:Start
+st=start:Start
 
 ```
 
