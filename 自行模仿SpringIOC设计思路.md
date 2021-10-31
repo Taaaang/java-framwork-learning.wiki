@@ -221,6 +221,13 @@ public Object getBean(String beanName){
 ```
 # 启动的整体流程
 
+```flow
+
+st=>start:Start
+
+```
+
+
 ```java
 public MyBeanFactory run(){
         //创建扫描器
