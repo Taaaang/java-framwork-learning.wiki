@@ -221,12 +221,6 @@ public Object getBean(String beanName){
 ```
 # 启动的整体流程
 
-```
-graph LR
-A-->B
-```
-
-
 ```java
 public MyBeanFactory run(){
         //创建扫描器
