@@ -90,6 +90,8 @@ public class MyDefinitionScanner {
 }
 ```
 # 完成注解的定义
+这里我提供了两个注解，一个负责标识哪些类需要生成单例并托管给容器```java@MyComponent```,另一个负责标识成员变量需要自动装配```java@MyAutowire```
+
 # 完成BeanDefinition的封装
 # 完成相关PostProcessor的实例化
 # 完成Bean创建流程
