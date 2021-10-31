@@ -222,9 +222,11 @@ public Object getBean(String beanName){
 # 启动的整体流程
 
 ```flow
+s=start:开始
+e=end:结束
+o=operation:操作项
 
-st=start:Start
-
+s-o-e
 ```
 
 
