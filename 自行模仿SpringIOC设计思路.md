@@ -93,9 +93,23 @@ public class MyDefinitionScanner {
 这里我提供了两个注解，
 ```java
 一个负责标识哪些类需要生成单例并托管给容器@MyComponent,
+/**
+ * 参考spring的component注解，主要是标注哪些类是需要被托管的
+ */
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+public @interface MyComponent {
+}
 ```
 ```java
-另一个负责标识成员变量需要自动装配@MyAutowire
+另一个负责标识成员变量需要自动装配@MyAutowire,
+
+@Target(ElementType.FIELD)
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+public @interface MyAutowire {
+}
 ```
 
 # 完成BeanDefinition的封装
