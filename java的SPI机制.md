@@ -6,9 +6,10 @@ SPI机制(Service Provider Interface)主要目的开发者，根据自身需求�
 2.在META-INF.services下记录的SPI实现全限定名
 
 # 范例
-该范例在My-jdbc中 MyDriverManager类loadInitialDrivers()方法
+该范例在My-jdbc中,涉及的类IMyDriver接口，MyDriverManager类，resources中的META-INF.services文件
 
 ```java
+
 
     /**
      * 基于SPI机制加载引入的驱动
@@ -22,3 +23,11 @@ SPI机制(Service Provider Interface)主要目的开发者，根据自身需求�
     }
 
 ```
+
+META-INF.services.per.java.jdbc.standalone.IMyDriver文件
+```java
+per.java.jdbc.standalone.MyA1Driver
+per.java.jdbc.standalone.MyB1Driver
+```
+
+
