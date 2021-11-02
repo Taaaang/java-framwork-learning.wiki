@@ -5,7 +5,7 @@
 ## 思路步骤
 <div align="center"><img src="http://assets.processon.com/chart_image/6180c990637689574e8f4bce.png" /></div>
 
-1. 创建DriverManager驱动管理器，用于管理所有的驱动，并统一对外提供服务,提供两种功能，第一获取连接，第二加载驱动
+1. 创建DriverManager驱动管理器，用于管理所有的驱动，并统一对外提供服务,提供两种功能，第一获取连接，第二根据SPI按需加载驱动，也就是根据是否引入的厂商的包，比如说引入Mysql的驱动包，Oracle的驱动包，那么就会根据这两个提供的配置文件加载驱动。
 
 ```java
 /**
