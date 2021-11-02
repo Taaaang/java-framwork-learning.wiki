@@ -76,3 +76,106 @@ public class MyDriverManager {
 
 ```
 
+2. 定义驱动的相应规范,具体实现由对应厂商去实现，这样对于使用方来说就避免了硬编码，在更换对应数据源时只需要引入相应的数据包就可以完成了。
+
+```java
+
+/**
+ * 定义连接对象的规范
+ */
+public interface IMyDriver {
+
+    /**
+     * 提供连接方法，
+     * @param url
+     * @return 连接对象
+     * @throws SQLException
+     */
+    Connection connect(String url)
+            throws SQLException;
+
+    /**
+     * 判断该url是否是连接对象可以处理的
+     * @param url
+     * @return true：可以连接，false：不可以连接
+     * @throws SQLException
+     */
+    boolean acceptsURL(String url) throws SQLException;
+
+}
+
+```
+
+3.厂商具体实现自己的驱动，并写入配置文件
+在示例中，有A1，B1两个厂商，提供自己的驱动
+
+```java 
+
+/**
+ * A1厂商提供的驱动
+ */
+public class MyA1Driver implements IMyDriver {
+    //定义协议的标识符
+    private static final String ACCEPT_PREFIX="a1";
+
+    static {
+        MyDriverManager.registerDriver(new MyA1Driver());
+    }
+
+
+    @Override
+    public Connection connect(String url) throws SQLException {
+        /**
+         * 这里主要分析，jdbc的池化方案，就简化为获取连接就行了。
+         */
+        System.out.println("获取A1驱动！");
+        return new MyA1Connection();
+    }
+
+    @Override
+    public boolean acceptsURL(String url) throws SQLException {
+        String[] split = url.split(":");
+        if(split.length<3){
+            return false;
+        }
+        return split[1].equals(ACCEPT_PREFIX);
+    }
+}
+
+/**
+ * B1厂商提供的驱动
+ */
+public class MyB1Driver implements IMyDriver {
+    //定义协议的标识符
+    private static final String ACCEPT_PREFIX="b1";
+
+    static {
+        MyDriverManager.registerDriver(new MyB1Driver());
+    }
+
+    @Override
+    public Connection connect(String url) throws SQLException {
+        /**
+         * 这里主要分析，jdbc的池化方案，就简化为获取连接就行了。
+         */
+        System.out.println("获取B1驱动！");
+        return new MyA1Connection();
+    }
+
+    @Override
+    public boolean acceptsURL(String url) throws SQLException {
+        String[] split = url.split(":");
+        if(split.length<3){
+            return false;
+        }
+        return split[1].equals(ACCEPT_PREFIX);
+    }
+}
+
+```
+在Resources的META-INF.services.接口中配置自己的实现
+```java
+per.java.jdbc.standalone.MyA1Driver
+per.java.jdbc.standalone.MyB1Driver
+```
+这里我将厂商的实现放在了统一个文件中，实际上会由各自包内自己引入
