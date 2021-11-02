@@ -4,4 +4,4 @@
 
 ## 思路步骤
 
-<img width=256 height=256 src="http://assets.processon.com/chart_image/6180c990637689574e8f4bce.png" />
+<img width=600 height=500 src="http://assets.processon.com/chart_image/6180c990637689574e8f4bce.png" />
