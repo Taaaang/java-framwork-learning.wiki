@@ -4,4 +4,4 @@
 
 ## 思路步骤
 
-![](http://assets.processon.com/chart_image/6180c990637689574e8f4bce.png)
+<iframe id="embed_dom" name="embed_dom" frameborder="0" style="display:block;width:525px; height:245px;" src="https://www.processon.com/embed/6180c990637689574e8f4bca"></iframe>
