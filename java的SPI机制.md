@@ -17,7 +17,7 @@ SPI机制(Service Provider Interface)主要目的开发者，根据自身需求�
 该范例在My-jdbc中,涉及的类IMyDriver接口，MyDriverManager类，resources中的META-INF.services文件
 
 ```java
-
+public class MyDriverManager {
     static {
         //加载引入的驱动
         loadInitialDrivers();
@@ -33,6 +33,7 @@ SPI机制(Service Provider Interface)主要目的开发者，根据自身需求�
             iterator.next();
         }
     }
+}
 
 ```
 
