@@ -6,7 +6,7 @@ SPI机制(Service Provider Interface)主要目的开发者，根据自身需求�
 1.主要工具类ServiceLoader，通过该工具类可以获取到SPI的实现集合
 2.在META-INF.services下记录的SPI实现全限定名
 
-**注意:ServiceLoader是非线程安全的**
+**注意:ServiceLoader中使用的集合是非线程安全的，紧慎使用**
 ```java
     // Cached providers, in instantiation order
     private LinkedHashMap<String,S> providers = new LinkedHashMap<>();
