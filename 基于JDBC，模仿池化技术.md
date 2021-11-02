@@ -179,3 +179,23 @@ per.java.jdbc.standalone.MyA1Driver
 per.java.jdbc.standalone.MyB1Driver
 ```
 这里我将厂商的实现放在了统一个文件中，实际上会由各自包内自己引入
+
+## 使用
+
+```java
+public class Starter {
+    
+    public static void main(String[] args) throws SQLException {
+        String a1Url="jdbc:a1:xxxxxxx";
+        String b1Url="jdbc:b1:xxxxxxx";
+
+        Connection a1Con = MyDriverManager.getConnection(a1Url);
+        Connection b1Con = MyDriverManager.getConnection(b1Url);
+
+    }
+    
+}
+
+```
+通过统一入口MyDriverManager.getConnection(url)去获取连接对象。
+到此，原始的管理方案已完毕，后续将在其基础上进行池化（参照Druid）
