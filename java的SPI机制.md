@@ -1,6 +1,10 @@
 # 什么是SPI
 SPI机制(Service Provider Interface)主要目的开发者，根据自身需求定义一些规范接口提供给第三方去实现，这样就可以动态扩展组件，实现可插拔式接入。
 
+<font color='red'> text </font>
+
+**
+
 # 使用方式
 1.主要工具类ServiceLoader，通过该工具类可以获取到SPI的实现集合
 2.在META-INF.services下记录的SPI实现全限定名
@@ -10,6 +14,10 @@ SPI机制(Service Provider Interface)主要目的开发者，根据自身需求�
 
 ```java
 
+    static {
+        //加载引入的驱动
+        loadInitialDrivers();
+    }
 
     /**
      * 基于SPI机制加载引入的驱动
