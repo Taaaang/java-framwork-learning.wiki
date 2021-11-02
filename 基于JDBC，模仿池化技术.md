@@ -5,7 +5,7 @@
 ## 思路步骤
 <div align="center"><img src="http://assets.processon.com/chart_image/6180c990637689574e8f4bce.png" /></div>
 
-1. 创建DriverManager驱动管理器，用于管理所有的驱动，并统一对外提供服务
+1. 创建DriverManager驱动管理器，用于管理所有的驱动，并统一对外提供服务,提供两种功能，第一获取连接，第二加载驱动
 
 ```java
 /**
